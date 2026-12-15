@@ -12,6 +12,6 @@
         </a>
     </span>
     {{#if @column.showOnlineIndicator}}
-        <FaIcon @icon="circle" class="absolute left-0 top-0 {{if @row.online 'text-green-500' 'text-yellow-200'}}" />
+        <FaIcon @icon="circle" class="absolute left-0 top-0 {{if @row.online 'iam-online' 'iam-offline'}}" />
     {{/if}}
 </div>

@@ -4,6 +4,6 @@
     {{else if (get @row @column.contactPath)}}
         <Badge @status="warning" @text={{t "iam.users.index.unverified"}} />
     {{else}}
-        <span class="text-gray-400 dark:text-gray-500">-</span>
+        <span class="iam-muted-text">-</span>
     {{/if}}
 {{/let}}
