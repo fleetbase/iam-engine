@@ -80,7 +80,12 @@ export default class FormSheetService extends Service {
 
         const done = () => this.done(sheet, 'onDecline');
         if (typeof rollback === 'function') {
-            rollback();
+            try {
+                rollback();
+            } catch (error) {
+                // Putting the record back must never keep the sheet open.
+                console.warn('[form-sheet] rollback failed', error);
+            }
         }
         if (typeof decline !== 'function') {
             return done();
