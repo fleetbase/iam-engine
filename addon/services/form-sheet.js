@@ -37,10 +37,21 @@ export default class FormSheetService extends Service {
             return this.modalsManager.show(component, options);
         }
 
-        const sheet = { id: guidFor({}), component, options: { ...options } };
+        // The options object itself, so an action's own callbacks can `setOption(options, …)` on it.
+        const sheet = { id: guidFor({}), component, options };
         sheet.modal = this.#modalFor(sheet);
         this.sheets = [...this.sheets, sheet];
         return sheet;
+    }
+
+    /**
+     * Sets an option of the form opened with `options`: on its sheet, or on the modal it fell back to.
+     */
+    setOption(options, key, value) {
+        if (this.sheets.some((sheet) => sheet.options === options)) {
+            return set(options, key, value);
+        }
+        return this.modalsManager.setOption(key, value);
     }
 
     /** The accept button, as `modalsManager.onClickConfirmWithDone`. */
