@@ -117,7 +117,7 @@ export default class RolesIndexController extends Controller {
             valuePath: 'name',
             cellComponent: 'table/cell/anchor',
             permission: 'iam view role',
-            onClick: this.editRole,
+            onClick: this.openRole,
             width: '20%',
             sortable: false,
         },
@@ -246,6 +246,11 @@ export default class RolesIndexController extends Controller {
     // Dialog and lifecycle actions live in the role-actions service so other engines can open them too.
     @action createRole(...args) {
         return this.roleActions.createRole(...args);
+    }
+
+    /** A role opens in its own window, its permissions as a grid (K2). */
+    @action openRole(role) {
+        return this.hostRouter.transitionTo('console.iam.roles.details', role.id);
     }
 
     @action editRole(...args) {

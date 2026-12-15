@@ -1,0 +1,121 @@
+{{! A role in its window (K2): its permissions as a grid of resources by action, the changes bar under it, its policies beside it. }}
+<section class="iam-role" aria-label={{@model.name}} data-test-role {{window-claim}} {{did-insert this.nameCrumb}} {{did-update this.nameCrumb @model.name this.changeCount}}>
+    <div class="iam-role-main">
+        <header class="iam-role-head">
+            <button type="button" class="iam-icon-btn" aria-label={{t "iam.roles.details.back"}} title={{t "iam.roles.details.back"}} {{on "click" this.back}}>
+                <FaIcon @icon="chevron-left" @size="xs" />
+            </button>
+            <div class="iam-role-title">
+                <strong>{{@model.name}}</strong>
+                <span>{{or @model.description (smart-humanize @model.service)}}</span>
+            </div>
+            <span class="iam-spacer"></span>
+            <label class="iam-search">
+                <FaIcon @icon="magnifying-glass" @size="xs" />
+                <input type="search" value={{this.query}} placeholder={{t "iam.roles.details.find"}} aria-label={{t "iam.roles.details.find"}} {{on "input" this.search}} />
+            </label>
+            <div class="iam-seg" role="radiogroup" aria-label={{t "iam.roles.details.show"}}>
+                <button type="button" role="radio" aria-checked={{if this.grantedOnly "false" "true"}} {{on "click" (fn this.showGranted false)}}>{{t "iam.roles.details.all"}}</button>
+                <button type="button" role="radio" aria-checked={{if this.grantedOnly "true" "false"}} {{on "click" (fn this.showGranted true)}}>{{t "iam.roles.details.granted"}}</button>
+            </div>
+        </header>
+
+        {{#unless this.canEdit}}
+            <p class="iam-role-note" role="note">{{t "iam.roles.details.read-only"}}</p>
+        {{/unless}}
+
+        <div class="iam-grid" role="grid" aria-label={{t "iam.roles.details.permissions"}} aria-busy={{if this.loadCatalog.isRunning "true" "false"}}>
+            <div class="iam-grid-row is-head" role="row">
+                <span role="columnheader">{{t "iam.roles.details.resource"}}</span>
+                {{#each this.columns as |column|}}
+                    <span role="columnheader" class="iam-grid-col">{{t (concat "iam.roles.details.columns." column)}}</span>
+                {{/each}}
+            </div>
+            <div class="iam-grid-body" role="rowgroup">
+                {{#if this.loadCatalog.isRunning}}
+                    <p class="iam-grid-empty">{{t "iam.roles.details.loading"}}</p>
+                {{else}}
+                    {{#each this.rows key="id" as |row|}}
+                        {{#if (eq row.type "module")}}
+                            <div class="iam-grid-row is-module" role="row">
+                                <span role="rowheader"><button
+                                        type="button"
+                                        class="iam-module-toggle"
+                                        aria-expanded={{if row.open "true" "false"}}
+                                        {{on "click" (fn this.toggleModule row.id)}}
+                                    >
+                                        <FaIcon @icon={{if row.open "chevron-down" "chevron-right"}} @size="xs" />
+                                        <strong>{{row.label}}</strong>
+                                        <span>{{t "iam.roles.details.module-count" granted=row.granted total=row.total}}</span>
+                                    </button></span>
+                            </div>
+                        {{else}}
+                            <div class="iam-grid-row is-resource" role="row">
+                                <span class="iam-resource" role="rowheader">
+                                    {{row.label}}
+                                    {{#if row.other}}<span class="iam-resource-other" title={{row.other}}>{{row.other}}</span>{{/if}}
+                                </span>
+                                {{#each row.cells as |cell|}}
+                                    <span class="iam-grid-col" role="gridcell">
+                                        {{#unless (eq cell.state "none")}}
+                                            <button
+                                                type="button"
+                                                class="iam-cb is-{{cell.state}} {{if cell.changed (concat 'is-' cell.changed)}}"
+                                                aria-pressed={{if (eq cell.state "on") "true" (if (eq cell.state "partial") "mixed" "false")}}
+                                                aria-label={{concat row.label " · " (t (concat "iam.roles.details.columns." cell.column))}}
+                                                title={{if (eq cell.state "inherited") (t "iam.roles.details.inherited")}}
+                                                disabled={{not this.canEdit}}
+                                                {{on "click" (fn this.toggleCell row.resource cell.column)}}
+                                            >
+                                                {{#if (eq cell.state "partial")}}–{{else if (or (eq cell.state "on") (eq cell.state "inherited"))}}<FaIcon @icon="check" @size="xs" />{{/if}}
+                                            </button>
+                                        {{/unless}}
+                                    </span>
+                                {{/each}}
+                            </div>
+                        {{/if}}
+                    {{else}}
+                        <p class="iam-grid-empty">{{t "iam.roles.details.none"}}</p>
+                    {{/each}}
+                {{/if}}
+            </div>
+        </div>
+
+        {{#if this.changeCount}}
+            <footer class="iam-changes" role="status">
+                <span class="iam-changes-text"><strong>{{t "iam.roles.details.changes" count=this.changeCount}}</strong> · {{this.changeSummary}}</span>
+                <span class="iam-spacer"></span>
+                <button type="button" class="iam-btn" disabled={{this.save.isRunning}} {{on "click" this.discard}}>{{t "iam.roles.details.discard"}}</button>
+                <button type="button" class="iam-btn is-primary" disabled={{this.save.isRunning}} data-test-role-save {{on "click" (perform this.save)}}>
+                    {{#if this.save.isRunning}}<Spinner />{{/if}}
+                    {{t "iam.roles.details.save"}}
+                </button>
+            </footer>
+        {{/if}}
+    </div>
+
+    <aside class="iam-role-side" aria-label={{t "iam.roles.details.policies"}}>
+        <div class="iam-side-head">
+            <strong>{{t "iam.roles.details.policies"}}</strong>
+            <span class="iam-spacer"></span>
+            {{#if this.canEdit}}
+                <button type="button" class="iam-btn" {{on "click" this.editRole}}>{{t "iam.roles.details.edit"}}</button>
+            {{/if}}
+        </div>
+        <div class="iam-side-body">
+            {{#each this.policies as |policy|}}
+                <div class="iam-policy">
+                    <strong>{{policy.name}}</strong>
+                    <span>{{t "iam.roles.details.policy-count" count=policy.count}}</span>
+                </div>
+            {{else}}
+                <p class="iam-grid-empty">{{t "iam.roles.details.no-policies"}}</p>
+            {{/each}}
+            <div class="iam-legend">
+                <span><span class="iam-cb is-on"><FaIcon @icon="check" @size="xs" /></span>{{t "iam.roles.details.legend.granted"}}</span>
+                <span><span class="iam-cb is-inherited"><FaIcon @icon="check" @size="xs" /></span>{{t "iam.roles.details.legend.inherited"}}</span>
+                <span><span class="iam-cb is-partial">–</span>{{t "iam.roles.details.legend.partial"}}</span>
+            </div>
+        </div>
+    </aside>
+</section>
