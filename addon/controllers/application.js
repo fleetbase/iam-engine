@@ -1,59 +1,46 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import { shellState } from '@fleetbase/ember-ui/services/shell';
+import { IAM_PAGES } from '../extension';
+
+const DESCRIPTIONS = {
+    dashboard: 'Identity and access overview.',
+    user: 'Manage team member accounts.',
+    group: 'Organize users into access groups.',
+    roles: 'Define reusable permission bundles.',
+    policies: 'Manage fine-grained access policies.',
+};
+
+const KEYWORDS = {
+    dashboard: ['home', 'overview', 'metrics'],
+    user: ['identity', 'accounts', 'members', 'people', 'team'],
+    group: ['teams', 'memberships'],
+    roles: ['access levels'],
+    policies: ['permissions', 'rules'],
+};
 
 export default class ApplicationController extends Controller {
     @service intl;
     @service abilities;
     @service fetch;
 
+    /** On the canvas the dock flyout lists IAM's pages (registered in extension.js), so the sidebar is not yielded. */
+    get isCanvas() {
+        return shellState.isCanvas;
+    }
+
     get navigationItems() {
-        return [
-            {
-                label: this.intl.t('iam.common.dashboard'),
-                description: 'Identity and access overview.',
-                tooltip: true,
-                icon: 'home',
-                route: 'console.iam.home',
-                keywords: ['home', 'overview', 'metrics'],
-            },
-            {
-                label: this.intl.t('iam.common.user'),
-                description: 'Manage team member accounts.',
-                icon: 'id-card',
-                route: 'console.iam.users',
-                permission: 'iam list user',
-                visible: this.can('iam see user'),
-                keywords: ['identity', 'accounts', 'members', 'people', 'team'],
-            },
-            {
-                label: this.intl.t('iam.common.group'),
-                description: 'Organize users into access groups.',
-                icon: 'building',
-                route: 'console.iam.groups',
-                permission: 'iam list group',
-                visible: this.can('iam see group'),
-                keywords: ['teams', 'memberships'],
-            },
-            {
-                label: this.intl.t('iam.common.roles'),
-                description: 'Define reusable permission bundles.',
-                icon: 'tag',
-                route: 'console.iam.roles',
-                permission: 'iam list role',
-                visible: this.can('iam see role'),
-                keywords: ['access levels'],
-            },
-            {
-                label: this.intl.t('iam.common.policies'),
-                description: 'Manage fine-grained access policies.',
-                icon: 'shield',
-                route: 'console.iam.policies',
-                permission: 'iam list policy',
-                visible: this.can('iam see policy'),
-                keywords: ['permissions', 'rules'],
-            },
-        ];
+        const t = (key) => this.intl.t(key);
+        return IAM_PAGES.map(([key, , icon, route, permission, ability]) => ({
+            label: t(`iam.common.${key}`),
+            description: DESCRIPTIONS[key],
+            icon,
+            route: `console.iam.${route}`,
+            ...(permission ? { permission } : {}),
+            ...(ability ? { visible: this.can(ability) } : { tooltip: true }),
+            keywords: KEYWORDS[key],
+        }));
     }
 
     can(permission) {

@@ -1,5 +1,78 @@
 import { Widget, ExtensionComponent } from '@fleetbase/ember-core/contracts';
 
+/*
+ * The console's extensions generator copies this file verbatim into the host app, where the
+ * engine is not loaded yet: it may only import host-available modules (no relative imports).
+ */
+
+/**
+ * IAM's pages, for the canvas shell's dock flyout (registered in `engine:iam` at console boot,
+ * like Fleet-Ops' and Pallet's) and the classic sidebar's navigator (the application controller),
+ * built from the same list so the two cannot drift.
+ *
+ * Each page: [key under `iam.common`, English fallback, icon, route under console.iam, permission, ability that shows it].
+ */
+export const IAM_PAGES = [
+    ['dashboard', 'Dashboard', 'home', 'home', null, null],
+    ['user', 'Users', 'id-card', 'users', 'iam list user', 'iam see user'],
+    ['group', 'Groups', 'building', 'groups', 'iam list group', 'iam see group'],
+    ['roles', 'Roles', 'tag', 'roles', 'iam list role', 'iam see role'],
+    ['policies', 'Policies', 'shield', 'policies', 'iam list policy', 'iam see policy'],
+];
+
+/** Registry the dock flyout reads IAM's pages from (`engine:<header item id>`). */
+export const IAM_PAGES_REGISTRY = 'engine:iam';
+
+const IAM_ROUTE_PREFIX = 'console.iam.';
+
+function translate(t, key, fallback) {
+    if (typeof t !== 'function') {
+        return fallback;
+    }
+    try {
+        const text = t(key);
+        return typeof text === 'string' && text && !text.startsWith('Missing translation') ? text : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+/** The pages as one untitled dock flyout menu panel. */
+export function buildIamPagePanels(t) {
+    return [
+        {
+            title: null,
+            slug: 'iam-pages',
+            icon: 'shield-halved',
+            open: true,
+            priority: 0,
+            _isMenuPanel: true,
+            items: IAM_PAGES.map(([key, fallback, icon, route, permission], index) => ({
+                id: `iam:${route}`,
+                title: translate(t, `iam.common.${key}`, fallback),
+                icon,
+                route: `${IAM_ROUTE_PREFIX}${route}`,
+                ...(permission ? { permission } : {}),
+                priority: index,
+                section: 'iam-pages',
+                _isPanelItem: true,
+            })),
+        },
+    ];
+}
+
+/** Register the pages for the dock flyout. */
+export function registerIamPages(registryService, t) {
+    if (!registryService || typeof registryService.register !== 'function') {
+        return [];
+    }
+    const panels = buildIamPagePanels(t);
+    for (const panel of panels) {
+        registryService.register(IAM_PAGES_REGISTRY, 'menu-panel', panel.slug, panel);
+    }
+    return panels;
+}
+
 export function registerWidgets(widgetService) {
     const kpiGridOptions = { w: 3, h: 4, minW: 3, minH: 4 };
     const insightGridOptions = { w: 6, h: 8, minW: 5, minH: 7 };
@@ -179,6 +252,10 @@ export default {
                 },
             ],
         });
+
+        // IAM's pages for the canvas dock flyout.
+        const intlService = app?.lookup?.('service:intl');
+        registerIamPages(universe.getService('registry'), (key) => intlService?.t(key));
 
         // Register dashboard and widgets
         registerWidgets(widgetService);
