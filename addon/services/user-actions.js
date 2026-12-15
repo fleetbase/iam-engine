@@ -1,12 +1,16 @@
 import ResourceActionService from '@fleetbase/ember-core/services/resource-action';
 import { mergeHeaderButtons } from '@fleetbase/ember-ui/utils/resource-view';
 import { action } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 /**
  * User actions shared by the IAM pages and other engines (for example Fleetbase AI), so the
  * same dialogs open from anywhere in the console.
  */
 export default class UserActionsService extends ResourceActionService {
+    /** Record forms open as sheets over the page (see the form-sheet service). */
+    @service formSheet;
+
     constructor() {
         super(...arguments);
         this.initialize('user', { permissionPrefix: 'iam', mountPrefix: 'console.iam' });
@@ -32,7 +36,7 @@ export default class UserActionsService extends ResourceActionService {
      * @memberof UserActionsService
      */
     @action viewUserPermissions(user) {
-        this.modalsManager.show('modals/view-user-permissions', {
+        this.formSheet.show('modals/view-user-permissions', {
             title: this.intl.t('iam.components.modals.view-user-permissions.view-permissions', { userName: user.name }),
             hideDeclineButton: true,
             acceptButtonText: this.intl.t('common.done'),
@@ -54,7 +58,7 @@ export default class UserActionsService extends ResourceActionService {
      * @void
      */
     @action inviteUser() {
-        this.modalsManager.show('modals/invite-user', {
+        this.formSheet.show('modals/invite-user', {
             title: this.intl.t('iam.users.invite.title'),
             acceptButtonText: this.intl.t('iam.users.invite.send-invitation'),
             acceptButtonIcon: 'paper-plane',
@@ -179,11 +183,13 @@ export default class UserActionsService extends ResourceActionService {
      */
     @action editUser(user, options = {}) {
         const formPermission = 'iam update user';
-        this.modalsManager.show('modals/user-form', {
+        this.formSheet.show('modals/user-form', {
             title: this.intl.t('iam.users.index.edit-user-title'),
             // What extensions registered under `iam:user:details` (buttons and "…" menu items).
             actionButtons: mergeHeaderButtons(this.resourceView, this.detailsRegistry, [], { resource: user }, { withMenu: true }),
             modalClass: 'modal-lg',
+            sheetWidth: 'lg',
+            classicWidth: '760px',
             acceptButtonText: this.intl.t('common.save-changes'),
             acceptButtonIcon: 'save',
             acceptButtonDisabled: this.abilities.cannot(formPermission),
@@ -192,6 +198,8 @@ export default class UserActionsService extends ResourceActionService {
             formPermission,
             allowEmailEdit: false,
             user,
+            // Cancel puts back what was typed into the record.
+            rollback: () => user.rollbackAttributes(),
             uploadNewPhoto: (file) => {
                 this.fetch.uploadFile.perform(
                     file,

@@ -1,12 +1,16 @@
 import ResourceActionService from '@fleetbase/ember-core/services/resource-action';
 import { mergeHeaderButtons } from '@fleetbase/ember-ui/utils/resource-view';
 import { action } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 /**
  * Policy actions shared by the IAM pages and other engines (for example Fleetbase AI), so the
  * same dialogs open from anywhere in the console.
  */
 export default class PolicyActionsService extends ResourceActionService {
+    /** Record forms open as sheets over the page (see the form-sheet service). */
+    @service formSheet;
+
     constructor() {
         super(...arguments);
         this.initialize('policy', { permissionPrefix: 'iam', mountPrefix: 'console.iam' });
@@ -73,7 +77,7 @@ export default class PolicyActionsService extends ResourceActionService {
         }
 
         const formPermission = 'iam update policy';
-        this.modalsManager.show('modals/policy-form', {
+        this.formSheet.show('modals/policy-form', {
             title: this.intl.t('iam.policies.index.edit-policy-title'),
             // What extensions registered under `iam:policy:details` (buttons and "…" menu items).
             actionButtons: mergeHeaderButtons(this.resourceView, this.detailsRegistry, [], { resource: policy }, { withMenu: true }),
@@ -83,6 +87,8 @@ export default class PolicyActionsService extends ResourceActionService {
             acceptButtonHelpText: this.abilities.cannot(formPermission) ? this.intl.t('common.unauthorized') : null,
             formPermission,
             policy,
+            // Cancel puts back what was typed into the record.
+            rollback: () => policy.rollbackAttributes(),
             confirm: async (modal) => {
                 modal.startLoading();
 
@@ -110,7 +116,7 @@ export default class PolicyActionsService extends ResourceActionService {
      * @memberof PolicyActionsService
      */
     @action viewPolicyPermissions(policy, options = {}) {
-        this.modalsManager.show('modals/view-policy-permissions', {
+        this.formSheet.show('modals/view-policy-permissions', {
             title: this.intl.t('iam.components.modals.view-policy-permissions.view-permissions', { policyName: policy.name }),
             hideDeclineButton: true,
             acceptButtonText: this.intl.t('common.done'),

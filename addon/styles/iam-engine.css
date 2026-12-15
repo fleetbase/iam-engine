@@ -821,3 +821,147 @@ body[data-theme='dark'] .iam-action-link:hover {
 .iam-legend .iam-cb {
     cursor: default;
 }
+
+/* Record forms as sheets (<IamFormSheets />): the fields on the sheet's surface, Cancel / accept in its footer. */
+.iam-sheet-form {
+    padding: 16px;
+    color: var(--fb-text);
+}
+
+.iam-sheet-form > .modal-body-container {
+    padding: 0;
+}
+
+.iam-form-sheet-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.iam-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.iam-user-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.iam-user-form-photo {
+    flex: none;
+    width: 128px;
+}
+
+.iam-user-form-avatar {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 8px;
+    border-radius: var(--fb-radius-control);
+    border: 1px solid var(--fb-border);
+    object-fit: cover;
+}
+
+/* A sheet narrower than the form wraps the fields under the photo. */
+.iam-user-form-fields {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.iam-member-list {
+    height: 12rem;
+    overflow-y: auto;
+    border: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius-control);
+    background: var(--fb-surface);
+}
+
+.iam-member-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--fb-border);
+    color: var(--fb-text);
+    font-size: 13px;
+}
+
+.iam-member-remove {
+    flex: none;
+    color: var(--fb-muted);
+}
+
+.iam-member-remove:hover:not(:disabled) {
+    color: var(--fb-danger);
+}
+
+.iam-member-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.iam-member-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 24px;
+    color: var(--fb-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* View permissions: a two-column list of what the user, role or policy grants. */
+.iam-permission-table {
+    overflow: hidden;
+    border: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius-control);
+    background: var(--fb-surface);
+    color: var(--fb-text);
+    font-size: 12px;
+}
+
+.iam-permission-table-head,
+.iam-permission-table-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+}
+
+.iam-permission-table-head {
+    border-bottom: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+    font-weight: 600;
+}
+
+.iam-permission-table-row + .iam-permission-table-row {
+    border-top: 1px solid var(--fb-border);
+}
+
+.iam-permission-table-body {
+    max-height: 12rem;
+    overflow-y: auto;
+}
+
+/* In a sheet the list runs the sheet's height rather than a fixed box. */
+.iam-permission-table.is-in-sheet .iam-permission-table-body {
+    max-height: none;
+}
+
+.iam-permission-table-muted {
+    color: var(--fb-muted);
+}
+
+/* Change email / password dialogs. */
+.iam-dialog-copy {
+    color: var(--fb-text);
+}

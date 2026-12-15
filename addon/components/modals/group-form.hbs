@@ -1,31 +1,31 @@
-<Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}}>
-    <div class="modal-body-container">
-        <div class="text-xs dark:text-gray-100">
-            <InputGroup
-                @name={{t "iam.components.modals.group-form.group-name"}}
-                @value={{@options.group.name}}
-                @placeholder={{t "iam.components.modals.group-form.group-name"}}
-                @disabled={{cannot @options.formPermission}}
-            />
-            <InputGroup @name={{t "iam.components.modals.group-form.group-description"}}>
-                <Textarea
-                    @value={{@options.group.description}}
-                    rows="5"
-                    class="w-full form-input"
-                    placeholder={{t "iam.components.modals.group-form.group-description"}}
-                    disabled={{cannot @options.formPermission}}
+{{! A sheet over the page from `formSheet.show` (@inSheet), the modal elsewhere. }}
+{{#let (if @inSheet (component "iam-sheet-form") (component "modal/default" modalIsOpened=@modalIsOpened options=@options confirm=@onConfirm decline=@onDecline)) as |Frame|}}
+    <Frame>
+        <div class="modal-body-container">
+            <div class="text-xs">
+                <InputGroup
+                    @name={{t "iam.components.modals.group-form.group-name"}}
+                    @value={{@options.group.name}}
+                    @placeholder={{t "iam.components.modals.group-form.group-name"}}
+                    @disabled={{cannot @options.formPermission}}
                 />
-            </InputGroup>
-
-            <div class="input-group">
-                <div class="mb-4">
-                    <InputLabel
-                        class="mb-2"
-                        @labelText={{t "iam.components.modals.group-form.select-users-add-group"}}
-                        @helpText={{t "iam.components.modals.group-form.search-select-users-add-group"}}
+                <InputGroup @name={{t "iam.components.modals.group-form.group-description"}}>
+                    <Textarea
+                        @value={{@options.group.description}}
+                        rows="5"
+                        class="w-full form-input"
+                        placeholder={{t "iam.components.modals.group-form.group-description"}}
+                        disabled={{cannot @options.formPermission}}
                     />
+                </InputGroup>
 
-                    <div class="flex items-start justify-between">
+                <div class="input-group">
+                    <div class="mb-4">
+                        <InputLabel
+                            class="mb-2"
+                            @labelText={{t "iam.components.modals.group-form.select-users-add-group"}}
+                            @helpText={{t "iam.components.modals.group-form.search-select-users-add-group"}}
+                        />
                         <ModelSelect
                             @modelName="user"
                             @selectedModel={{@options.lastSelectedUser}}
@@ -41,37 +41,26 @@
                             {{model.name}}
                         </ModelSelect>
                     </div>
-                </div>
-                <div class="h-48 overflow-y-scroll bg-white border border-gray-200 rounded shadow-sm dark:bg-gray-800 dark:border-gray-900">
-                    {{#if @options.group.users}}
+                    <div class="iam-member-list">
                         {{#each @options.group.users as |user|}}
-                            <div class="flex items-center justify-between p-3 text-sm text-gray-800 border-b border-gray-200 dark:border-gray-900 dark:text-gray-100">
-                                <span>
-                                    {{user.name}}
-                                </span>
-                                <span>
-                                    <a
-                                        href="javascript:;"
-                                        class="text-blue-300 no-underline hover:text-blue-500"
-                                        {{on "click" (fn @options.removeUser user)}}
-                                        disabled={{cannot @options.formPermission}}
-                                    >
-                                        <FaIcon @icon="times" @prefix="fas" />
-                                    </a>
-                                </span>
+                            <div class="iam-member-row">
+                                <span class="truncate">{{user.name}}</span>
+                                <button
+                                    type="button"
+                                    class="iam-member-remove"
+                                    aria-label={{t "common.remove"}}
+                                    disabled={{cannot @options.formPermission}}
+                                    {{on "click" (fn @options.removeUser user)}}
+                                >
+                                    <FaIcon @icon="times" @prefix="fas" />
+                                </button>
                             </div>
+                        {{else}}
+                            <div class="iam-member-empty">{{t "iam.components.modals.group-form.no-user-add-group"}}</div>
                         {{/each}}
-                    {{else}}
-                        <div class="flex items-center justify-center h-full dark:text-gray-100">
-                            <div class="flex flex-col items-center justify-center w-2/4 h-full my-8 text-center">
-                                <div class="text-base font-semibold">
-                                    {{t "iam.components.modals.group-form.no-user-add-group"}}
-                                </div>
-                            </div>
-                        </div>
-                    {{/if}}
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</Modal::Default>
+    </Frame>
+{{/let}}

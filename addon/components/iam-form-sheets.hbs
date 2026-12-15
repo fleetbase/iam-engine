@@ -1,0 +1,49 @@
+{{#each this.formSheet.sheets key="id" as |sheet|}}
+    <Layout::OverlaySheet
+        @title={{sheet.options.title}}
+        @width={{or sheet.options.sheetWidth "md"}}
+        @classicWidth={{or sheet.options.classicWidth "600px"}}
+        @resizable={{true}}
+        @minWidth={{420}}
+        @backdrop={{true}}
+        @onClose={{fn this.formSheet.decline sheet}}
+        @bodyClass="iam-form-sheet-body"
+        data-test-iam-form-sheet={{sheet.component}}
+    >
+        <:header>
+            <h2 class="fb-sheet-title">{{sheet.options.title}}</h2>
+        </:header>
+        <:actions>
+            {{#if sheet.options.actionButtons.length}}
+                <Layout::Resource::ActionButtons @buttons={{sheet.options.actionButtons}} @renderInPlace={{true}} />
+            {{/if}}
+        </:actions>
+        <:body>
+            {{component sheet.component options=sheet.options inSheet=true}}
+        </:body>
+        <:footer>
+            <div class="iam-form-sheet-footer">
+                {{#unless sheet.options.hideDeclineButton}}
+                    <Button
+                        @text={{or sheet.options.declineButtonText (t "common.cancel")}}
+                        @disabled={{sheet.options.isLoading}}
+                        @onClick={{fn this.formSheet.decline sheet}}
+                        data-test-iam-form-sheet-cancel
+                    />
+                {{/unless}}
+                {{#unless sheet.options.hideAcceptButton}}
+                    <Button
+                        @type={{or sheet.options.acceptButtonScheme "primary"}}
+                        @icon={{sheet.options.acceptButtonIcon}}
+                        @text={{or sheet.options.acceptButtonText (t "common.save")}}
+                        @helpText={{sheet.options.acceptButtonHelpText}}
+                        @disabled={{sheet.options.acceptButtonDisabled}}
+                        @isLoading={{sheet.options.isLoading}}
+                        @onClick={{fn this.formSheet.confirm sheet}}
+                        data-test-iam-form-sheet-accept
+                    />
+                {{/unless}}
+            </div>
+        </:footer>
+    </Layout::OverlaySheet>
+{{/each}}
