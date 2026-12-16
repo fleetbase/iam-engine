@@ -893,6 +893,22 @@
     color: var(--fb-muted);
 }
 
+.iam-permission-table-empty {
+    padding: 16px 12px;
+    color: var(--fb-muted);
+    font-size: 12px;
+}
+
+.iam-permission-table-policies {
+    margin-top: 8px;
+    color: var(--fb-text);
+    font-weight: 500;
+}
+
+.iam-permission-table-policies li + li {
+    margin-top: 4px;
+}
+
 /* Change email / password dialogs. */
 .iam-dialog-copy {
     color: var(--fb-text);

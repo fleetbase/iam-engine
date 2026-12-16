@@ -13,6 +13,19 @@
                             <div class="truncate">{{permission.name}}</div>
                             <div class="truncate iam-permission-table-muted">{{permission.description}}</div>
                         </div>
+                    {{else}}
+                        <div class="iam-permission-table-empty" data-test-role-permissions-empty>
+                            {{#if @options.role.policies.length}}
+                                <p>{{t "iam.components.modals.view-role-permissions.via-policies"}}</p>
+                                <ul class="iam-permission-table-policies">
+                                    {{#each @options.role.policies as |policy|}}
+                                        <li>{{policy.name}}</li>
+                                    {{/each}}
+                                </ul>
+                            {{else}}
+                                <p>{{t "iam.components.modals.view-role-permissions.none"}}</p>
+                            {{/if}}
+                        </div>
                     {{/each}}
                 </div>
             </div>

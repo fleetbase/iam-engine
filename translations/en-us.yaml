@@ -58,6 +58,8 @@ iam:
             view-role-permissions:
                 view-permissions: >-
                     Role: {roleName} Permissions
+                via-policies: This role has no permissions of its own; it grants the permissions of these policies.
+                none: This role has no permissions.
             view-user-permissions:
                 view-permissions: >-
                     User: {userName} Permissions
