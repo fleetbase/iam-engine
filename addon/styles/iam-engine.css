@@ -300,15 +300,13 @@
     font-size: 0.68rem;
 }
 
+/* The frame fills what the widget's grid cell leaves; a fixed min-height overflowed short cells and the
+   widget's overflow: hidden cut the chart down to its top tick. */
 .iam-chart-frame {
     position: relative;
-    min-height: 14rem;
+    min-height: 6rem;
     width: 100%;
-    flex: 1 1 auto;
-}
-
-.iam-chart-frame-tall {
-    min-height: 16rem;
+    flex: 1 1 0;
 }
 
 .iam-chart-frame .ui-chart,
