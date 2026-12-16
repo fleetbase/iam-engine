@@ -127,6 +127,7 @@ export default class RolesIndexController extends Controller {
             valuePath: 'description',
             sortable: false,
             width: '28%',
+            cellClassNames: 'iam-cell-clamp',
         },
         {
             id: 'service',

@@ -975,3 +975,12 @@
 .iam-offline {
     color: var(--fb-warn);
 }
+
+/* Long descriptions end in an ellipsis instead of stretching the table past its window. */
+span.iam-cell-clamp {
+    display: block;
+    max-width: 28rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -127,6 +127,7 @@ export default class PoliciesIndexController extends Controller {
             valuePath: 'description',
             sortable: false,
             width: '35%',
+            cellClassNames: 'iam-cell-clamp',
         },
         {
             id: 'service',

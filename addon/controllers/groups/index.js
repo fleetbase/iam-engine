@@ -120,6 +120,7 @@ export default class GroupsIndexController extends Controller {
             valuePath: 'description',
             sortable: false,
             width: '25%',
+            cellClassNames: 'iam-cell-clamp',
         },
         {
             id: 'users',
