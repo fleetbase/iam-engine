@@ -50,8 +50,8 @@
                     <div class="flex items-center">
                         <Checkbox @value={{permission.selected}} @onToggle={{fn this.selectPermission permission}} @disabled={{@disabled}} />
                     </div>
-                    <div class="col-span-5 flex items-center truncate">{{permission.name}}</div>
-                    <div class="col-span-6 flex items-center truncate text-xs">{{permission.description}}</div>
+                    <div class="col-span-5 min-w-0 self-center truncate pr-3" title={{permission.name}}>{{permission.name}}</div>
+                    <div class="col-span-6 min-w-0 self-center truncate text-xs" title={{permission.description}}>{{permission.description}}</div>
                 </div>
             {{/each}}
         </div>
