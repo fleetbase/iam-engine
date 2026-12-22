@@ -5,6 +5,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@fleetbase/ember-core': ^0.5.0
+  '@fleetbase/ember-ui': ^0.5.0
   broccoli-funnel: 3.0.8
 
 importers:
@@ -15,11 +17,11 @@ importers:
         specifier: ^7.23.2
         version: 7.29.7(supports-color@8.1.1)
       '@fleetbase/ember-core':
-        specifier: ^0.3.25
-        version: 0.3.25(d08c013ce78c1181b04d076f9e3ef4de)
+        specifier: ^0.5.0
+        version: 0.5.0(d08c013ce78c1181b04d076f9e3ef4de)
       '@fleetbase/ember-ui':
-        specifier: ^0.4.5
-        version: 0.4.5(fd4e3593913b6af1971bbb09f229d016)
+        specifier: ^0.5.0
+        version: 0.5.0(fd4e3593913b6af1971bbb09f229d016)
       '@fortawesome/ember-fontawesome':
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@7.29.7(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(rollup@2.80.0)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3))
@@ -1248,16 +1250,13 @@ packages:
     peerDependencies:
       ember-source: '>= 4.0.0'
 
-  '@fleetbase/ember-core@0.3.24':
-    resolution: {integrity: sha512-WG32JlX4S75ofa34RQEMxFEqc20fTv2Qn3A5+NlqXtL0lfnCthdO+a1DrGqIIierthHl3mVTxhe+z63f8sM6EA==}
+  '@fleetbase/ember-core@0.5.0':
+    resolution: {integrity: sha512-xccZ834S2NMoAzBls+tFhmWBQk/y1qrG9+L08KfYU1pE4CJhDD9+JfIB4djiZAD0xXxXQBZfPtwbwsMPtMLVTQ==}
     engines: {node: '>= 18'}
+    hasBin: true
 
-  '@fleetbase/ember-core@0.3.25':
-    resolution: {integrity: sha512-nzeF6V+hAqepHAyor0s8rPN7H6keDpkBTJg2Rm+c+Qb325a7J1gZi4JjqxWN7hbRLrNl7xWgh53DHGDmiz53KA==}
-    engines: {node: '>= 18'}
-
-  '@fleetbase/ember-ui@0.4.5':
-    resolution: {integrity: sha512-C/+OvMpH5fCKYY5v+CteR6Tx6IAI33nfvOrmo7mFGDnyKDsjplsVVgWpsecLG94fJvpuVVI+CFvaiH50GUM3Mg==}
+  '@fleetbase/ember-ui@0.5.0':
+    resolution: {integrity: sha512-DRFi4fcPhcblmWSbiXrhdu/EZ+CKSbivBSdJCScbi/rgRGONg+02T2FbhgTLz8IkzTpAocWL5mhPwxVeiPqb3Q==}
     engines: {node: '>= 18'}
 
   '@fleetbase/fleetops-data@0.1.40':
@@ -2132,12 +2131,10 @@ packages:
 
   ansi-html@0.0.7:
     resolution: {integrity: sha512-JoAxEa1DfP9m2xfB/y2r/aKcwXNlltr4+0QSBC4TrLfcxyvepX2Pv0t/xpgGV5bGsDzCYV8SzjWgyCW0T9yYbA==}
-    engines: {'0': node >= 0.8.0}
     hasBin: true
 
   ansi-html@0.0.9:
     resolution: {integrity: sha512-ozbS3LuenHVxNRh/wdnN16QapUHzauqSomAl1jwwJRRsGwFwtj644lIhxfWu0Fy0acCij2+AEgHvjscq3dlVXg==}
-    engines: {'0': node >= 0.8.0}
     hasBin: true
 
   ansi-regex@2.1.1:
@@ -10004,40 +10001,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@fleetbase/ember-core@0.3.24(d08c013ce78c1181b04d076f9e3ef4de)':
-    dependencies:
-      '@babel/core': 7.29.7(supports-color@8.1.1)
-      compress-json: 3.4.0
-      date-fns: 2.30.0
-      ember-auto-import: 2.13.1(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3))
-      ember-can: 6.0.0(@babel/core@7.29.7(supports-color@8.1.1))(@ember/string@3.1.1(supports-color@8.1.1))(ember-inflector@4.0.3(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1)
-      ember-cli-babel: 8.3.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
-      ember-cli-notifications: 9.1.0(@babel/core@7.29.7(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1)
-      ember-concurrency: 4.0.6(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-decorators: 6.1.1(supports-color@8.1.1)
-      ember-get-config: 2.1.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-inflector: 4.0.3(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1)
-      ember-intl: 6.3.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3))
-      ember-loading: 2.0.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-local-storage: 2.0.7(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-simple-auth: 6.1.0(@babel/core@7.29.7(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.7(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(eslint@8.57.1(supports-color@8.1.1))(supports-color@8.1.1)
-      ember-wormhole: 0.6.1(supports-color@8.1.1)
-      socketcluster-client: 17.2.2
-    transitivePeerDependencies:
-      - '@ember/string'
-      - '@ember/test-helpers'
-      - '@glint/template'
-      - bufferutil
-      - ember-resolver
-      - ember-source
-      - eslint
-      - supports-color
-      - typescript
-      - utf-8-validate
-      - webpack
-
-  '@fleetbase/ember-core@0.3.25(d08c013ce78c1181b04d076f9e3ef4de)':
+  '@fleetbase/ember-core@0.5.0(d08c013ce78c1181b04d076f9e3ef4de)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@8.1.1)
       compress-json: 3.4.0
@@ -10074,7 +10038,7 @@ snapshots:
       - utf-8-validate
       - webpack
 
-  '@fleetbase/ember-ui@0.4.5(fd4e3593913b6af1971bbb09f229d016)':
+  '@fleetbase/ember-ui@0.5.0(fd4e3593913b6af1971bbb09f229d016)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@8.1.1)
       '@ember/render-modifiers': 2.1.0(@babel/core@7.29.7(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1)
@@ -10083,7 +10047,7 @@ snapshots:
       '@embroider/macros': 1.20.4(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
       '@event-calendar/core': 5.7.1
       '@fleetbase/ember-accounting': 0.0.1(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(supports-color@8.1.1)
-      '@fleetbase/ember-core': 0.3.24(d08c013ce78c1181b04d076f9e3ef4de)
+      '@fleetbase/ember-core': 0.5.0(d08c013ce78c1181b04d076f9e3ef4de)
       '@fleetbase/fleetops-data': 0.1.40(d08c013ce78c1181b04d076f9e3ef4de)
       '@floating-ui/dom': 1.7.6
       '@fortawesome/ember-fontawesome': 2.0.0(@babel/core@7.29.7(supports-color@8.1.1))(ember-source@5.4.1(@babel/core@7.29.7(supports-color@8.1.1))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3)))(rollup@2.80.0)(supports-color@8.1.1)(webpack@5.107.2(clean-css@5.3.3)(postcss@8.5.15)(uglify-js@3.19.3))
@@ -10173,6 +10137,7 @@ snapshots:
       - ember-cli-mirage
       - ember-resolver
       - ember-source
+      - encoding
       - eslint
       - miragejs
       - postcss
@@ -10190,7 +10155,7 @@ snapshots:
   '@fleetbase/fleetops-data@0.1.40(d08c013ce78c1181b04d076f9e3ef4de)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@8.1.1)
-      '@fleetbase/ember-core': 0.3.24(d08c013ce78c1181b04d076f9e3ef4de)
+      '@fleetbase/ember-core': 0.5.0(d08c013ce78c1181b04d076f9e3ef4de)
       date-fns: 2.30.0
       ember-cli-babel: 8.3.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-htmlbars: 6.3.0(supports-color@8.1.1)
@@ -10201,6 +10166,7 @@ snapshots:
       - bufferutil
       - ember-resolver
       - ember-source
+      - encoding
       - eslint
       - supports-color
       - typescript
@@ -11254,8 +11220,8 @@ snapshots:
     dependencies:
       ajv: 6.15.0
 
-  ajv-formats@2.1.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@2.1.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv-keywords@3.5.2(ajv@6.15.0):
@@ -18358,7 +18324,7 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 2.1.1(ajv@8.20.0)
+      ajv-formats: 2.1.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
 
   semver@5.7.2: {}
