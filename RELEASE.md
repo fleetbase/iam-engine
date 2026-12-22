@@ -1,17 +1,28 @@
-> v0.1.13 ~ "Extensions can add columns, actions and buttons to IAM tables and dialogs"
+> v0.2.0 ~ "IAM in the window UI, with a role permission grid"
 
 ---
-## Highlights
+## New
 
-- **Resource view registries.** Extensions can add the following for `user`, `group`, `role` and `policy`:
-  - columns, row actions, bulk actions and toolbar buttons, through `iam:<resource>:table:<slot>`;
-  - buttons and menu items in the edit dialogs, through `iam:<resource>:details:<slot>`.
-- **Groups, roles and policies use the standard table layout**, with filters and a column picker, like users.
-- **Fix: the delete-groups confirmation read a misspelt translation key.**
+**IAM in the window UI.**
+- **Dock.** Dashboard, Users, Groups, Roles and Policies sit in IAM's dock flyout.
+- **Tables.** Users, groups, roles and policies are windows with the console's shared table: the same columns, filters, row actions and buttons, with refresh in the window bar.
+- **Sheets.** Creating and editing users, roles, groups and policies, inviting a user and viewing permissions open as sheets over their list. Cancel puts back unsaved edits.
+- **A role in its own window.** Its permissions as a grid of resources by view, create, update, delete, export and other, grouped by module. What its policies grant shows as inherited, changed cells are marked, a changes bar discards or saves, and its policies sit beside it.
+- The dashboard, its widgets and KPI tiles follow the console's light and dark themes.
+
+---
+## Fixed
+
+- A role with no permissions of its own (one that grants through policies) says so and names its policies, instead of showing an empty table.
+- Long role, policy, group and permission descriptions end in an ellipsis instead of pushing row actions out of the window; the full text shows on hover.
+- The Users by Type chart fits its widget.
+- A sheet closes even if putting back its unsaved edits fails.
 
 ---
 ## Upgrading
-Needs fleetbase/ember-core v0.3.25 and fleetbase/ember-ui v0.4.5.
+
+- **Requires** `@fleetbase/ember-core` and `@fleetbase/ember-ui` **^0.5.0** and console **>=0.10.0**.
+- No server changes, migrations or settings: IAM is an engine only.
 
 ---
 ## Need help?
