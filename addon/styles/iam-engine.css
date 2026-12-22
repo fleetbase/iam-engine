@@ -829,13 +829,13 @@
     color: var(--fb-muted);
 }
 
-.iam-member-remove:hover:not(:disabled) {
-    color: var(--fb-danger);
-}
-
 .iam-member-remove:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.iam-member-remove:hover:not(:disabled) {
+    color: var(--fb-danger);
 }
 
 .iam-member-empty {
