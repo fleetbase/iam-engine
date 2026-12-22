@@ -1,12 +1,16 @@
 import ResourceActionService from '@fleetbase/ember-core/services/resource-action';
 import { mergeHeaderButtons } from '@fleetbase/ember-ui/utils/resource-view';
 import { action } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 /**
  * Role actions shared by the IAM pages and other engines (for example Fleetbase AI), so the
  * same dialogs open from anywhere in the console.
  */
 export default class RoleActionsService extends ResourceActionService {
+    /** Record forms open as sheets over the page (see the form-sheet service). */
+    @service formSheet;
+
     constructor() {
         super(...arguments);
         this.initialize('role', { permissionPrefix: 'iam', mountPrefix: 'console.iam' });
@@ -82,7 +86,7 @@ export default class RoleActionsService extends ResourceActionService {
         }
 
         const formPermission = 'iam update role';
-        this.modalsManager.show('modals/role-form', {
+        this.formSheet.show('modals/role-form', {
             title: this.intl.t('iam.roles.index.edit-role-title'),
             // What extensions registered under `iam:role:details` (buttons and "…" menu items).
             actionButtons: mergeHeaderButtons(this.resourceView, this.detailsRegistry, [], { resource: role }, { withMenu: true }),
@@ -93,6 +97,8 @@ export default class RoleActionsService extends ResourceActionService {
             keepOpen: true,
             formPermission,
             role,
+            // Cancel puts back what was typed into the record.
+            rollback: () => role.rollbackAttributes(),
             setPermissions: (permissions) => {
                 role.permissions = permissions;
             },
@@ -163,7 +169,7 @@ export default class RoleActionsService extends ResourceActionService {
      * @memberof RoleActionsService
      */
     @action viewRolePermissions(role, options = {}) {
-        this.modalsManager.show('modals/view-role-permissions', {
+        this.formSheet.show('modals/view-role-permissions', {
             title: this.intl.t('iam.components.modals.view-role-permissions.view-permissions', { roleName: role.name }),
             hideDeclineButton: true,
             acceptButtonText: this.intl.t('common.done'),

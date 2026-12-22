@@ -1,6 +1,7 @@
 import ResourceActionService from '@fleetbase/ember-core/services/resource-action';
 import { mergeHeaderButtons } from '@fleetbase/ember-ui/utils/resource-view';
 import { action } from '@ember/object';
+import { inject as service } from '@ember/service';
 import getWithDefault from '@fleetbase/ember-core/utils/get-with-default';
 
 /**
@@ -8,6 +9,9 @@ import getWithDefault from '@fleetbase/ember-core/utils/get-with-default';
  * same dialogs open from anywhere in the console.
  */
 export default class GroupActionsService extends ResourceActionService {
+    /** Record forms open as sheets over the page (see the form-sheet service). */
+    @service formSheet;
+
     constructor() {
         super(...arguments);
         this.initialize('group', { permissionPrefix: 'iam', mountPrefix: 'console.iam' });
@@ -64,7 +68,7 @@ export default class GroupActionsService extends ResourceActionService {
      */
     @action editGroup(group, options = {}) {
         const formPermission = 'iam update group';
-        this.modalsManager.show('modals/group-form', {
+        this.formSheet.show('modals/group-form', {
             title: this.intl.t('iam.groups.index.edit-group-title'),
             // What extensions registered under `iam:group:details` (buttons and "…" menu items).
             actionButtons: mergeHeaderButtons(this.resourceView, this.detailsRegistry, [], { resource: group }, { withMenu: true }),
@@ -74,13 +78,14 @@ export default class GroupActionsService extends ResourceActionService {
             acceptButtonHelpText: this.abilities.cannot(formPermission) ? this.intl.t('common.unauthorized') : null,
             formPermission,
             group,
+            // Cancel puts back what was typed into the record.
+            rollback: () => group.rollbackAttributes(),
             lastSelectedUser: null,
             removeUser: (user) => {
                 group.users.removeObject(user);
             },
             addUser: (user) => {
                 group.users.pushObject(user);
-                this.modalsManager.setOption('lastSelectedUser', null);
             },
             confirm: async (modal) => {
                 modal.startLoading();

@@ -23,12 +23,6 @@ export default class UsersIndexController extends Controller {
     get actionButtons() {
         return [
             {
-                id: 'refresh',
-                icon: 'refresh',
-                onClick: () => this.hostRouter.refresh(),
-                helpText: this.intl.t('common.refresh'),
-            },
-            {
                 id: 'invite-user',
                 text: this.intl.t('iam.users.index.invite-user'),
                 type: 'default',

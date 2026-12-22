@@ -19,7 +19,7 @@
                 <Spinner />
             </div>
         {{else if this.error}}
-            <div class="iam-widget-empty text-rose-600 dark:text-rose-300">{{this.error}}</div>
+            <div class="iam-widget-empty iam-error-text">{{this.error}}</div>
         {{else}}
             {{yield this.data}}
         {{/if}}
