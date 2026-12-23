@@ -1,30 +1,20 @@
+/* Dashboard, widgets and KPI tiles: --fb tokens, so both themes follow the shell without overrides. */
 .iam-dashboard-page {
     display: flex;
     width: 100%;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #fff;
+    border-bottom: 1px solid var(--fb-border);
+    background-color: var(--fb-surface);
     padding: 1rem;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
-}
-
-body[data-theme='dark'] .iam-dashboard-page {
-    border-bottom-color: #1f2937;
-    background-color: #111827;
-    box-shadow: 0 1px 2px rgb(2 6 23 / 30%);
 }
 
 .iam-dashboard-title h1 {
-    color: #111827;
+    color: var(--fb-text);
     font-size: 1.05rem;
     font-weight: 800;
     line-height: 1.2;
-}
-
-body[data-theme='dark'] .iam-dashboard-title h1 {
-    color: #f9fafb;
 }
 
 .iam-dashboard-actions {
@@ -37,8 +27,9 @@ body[data-theme='dark'] .iam-dashboard-title h1 {
 
 .iam-dashboard-widget {
     animation: iam-widget-fade-up 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    border-color: #e5e7eb;
-    background-color: #fff;
+    border-color: var(--fb-border);
+    background-color: var(--fb-surface);
+    color: var(--fb-text);
     transition:
         border-color 160ms ease,
         box-shadow 160ms ease,
@@ -46,13 +37,8 @@ body[data-theme='dark'] .iam-dashboard-title h1 {
 }
 
 .iam-dashboard-widget:hover {
-    border-color: #cbd5e1;
-    box-shadow: 0 10px 28px -22px rgb(15 23 42 / 45%);
-}
-
-body[data-theme='dark'] .iam-dashboard-widget {
-    border-color: #374151;
-    background-color: #1f2937;
+    border-color: color-mix(in srgb, var(--fb-muted) 45%, var(--fb-border));
+    box-shadow: var(--fb-shadow-chrome);
 }
 
 @keyframes iam-widget-fade-up {
@@ -73,18 +59,14 @@ body[data-theme='dark'] .iam-dashboard-widget {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--fb-border);
     padding: 0.75rem;
-}
-
-body[data-theme='dark'] .iam-widget-header {
-    border-bottom-color: #374151;
 }
 
 .iam-widget-title,
 .iam-kpi-title {
     overflow: hidden;
-    color: #111827;
+    color: var(--fb-text);
     font-size: 0.72rem;
     font-weight: 800;
     line-height: 1.2;
@@ -93,23 +75,14 @@ body[data-theme='dark'] .iam-widget-header {
     white-space: nowrap;
 }
 
-body[data-theme='dark'] .iam-widget-title,
-body[data-theme='dark'] .iam-kpi-title {
-    color: #f9fafb;
-}
-
 .iam-widget-subtitle {
     margin-top: 0.15rem;
     overflow: hidden;
-    color: #6b7280;
+    color: var(--fb-muted);
     font-size: 0.69rem;
     line-height: 1.25;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-body[data-theme='dark'] .iam-widget-subtitle {
-    color: #9ca3af;
 }
 
 .iam-widget-body {
@@ -129,7 +102,7 @@ body[data-theme='dark'] .iam-widget-subtitle {
     justify-content: center;
     padding: 1rem;
     text-align: center;
-    color: #9ca3af;
+    color: var(--fb-muted);
     font-size: 0.8rem;
 }
 
@@ -142,8 +115,8 @@ body[data-theme='dark'] .iam-widget-subtitle {
     align-items: center;
     justify-content: center;
     border-radius: 0.45rem;
-    color: #2563eb;
-    background-color: rgb(37 99 235 / 10%);
+    color: var(--fb-info);
+    background-color: var(--fb-info-subtle);
 }
 
 .iam-kpi-tile:hover {
@@ -151,14 +124,10 @@ body[data-theme='dark'] .iam-widget-subtitle {
 }
 
 .iam-kpi-value {
-    color: #111827;
+    color: var(--fb-text);
     font-size: 1.55rem;
     font-weight: 800;
     line-height: 1.05;
-}
-
-body[data-theme='dark'] .iam-kpi-value {
-    color: #f9fafb;
 }
 
 .iam-kpi-footer {
@@ -167,43 +136,54 @@ body[data-theme='dark'] .iam-kpi-value {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    color: #6b7280;
+    color: var(--fb-muted);
     font-size: 0.68rem;
     font-weight: 700;
 }
 
-body[data-theme='dark'] .iam-kpi-footer {
-    color: #9ca3af;
-}
-
+/* A tile's accent: a tinted edge and wash in its tone. */
 .iam-kpi-accent-green {
-    border-color: rgb(16 185 129 / 28%);
-    background-image: linear-gradient(135deg, rgb(16 185 129 / 10%) 0%, rgb(16 185 129 / 0%) 62%);
+    --iam-accent: var(--fb-ok);
 }
 
 .iam-kpi-accent-blue {
-    border-color: rgb(59 130 246 / 28%);
-    background-image: linear-gradient(135deg, rgb(59 130 246 / 10%) 0%, rgb(59 130 246 / 0%) 62%);
+    --iam-accent: var(--fb-info);
 }
 
 .iam-kpi-accent-amber {
-    border-color: rgb(245 158 11 / 32%);
-    background-image: linear-gradient(135deg, rgb(245 158 11 / 12%) 0%, rgb(245 158 11 / 0%) 62%);
+    --iam-accent: var(--fb-warn);
 }
 
 .iam-kpi-accent-rose {
-    border-color: rgb(244 63 94 / 28%);
-    background-image: linear-gradient(135deg, rgb(244 63 94 / 10%) 0%, rgb(244 63 94 / 0%) 62%);
+    --iam-accent: var(--fb-critical);
 }
 
 .iam-kpi-accent-violet {
-    border-color: rgb(139 92 246 / 26%);
-    background-image: linear-gradient(135deg, rgb(139 92 246 / 10%) 0%, rgb(139 92 246 / 0%) 62%);
+    --iam-accent: var(--fb-mention);
 }
 
 .iam-kpi-accent-slate {
-    border-color: rgb(100 116 139 / 26%);
-    background-image: linear-gradient(135deg, rgb(100 116 139 / 10%) 0%, rgb(100 116 139 / 0%) 62%);
+    --iam-accent: var(--fb-muted);
+}
+
+.iam-kpi-accent-green,
+.iam-kpi-accent-blue,
+.iam-kpi-accent-amber,
+.iam-kpi-accent-rose,
+.iam-kpi-accent-violet,
+.iam-kpi-accent-slate {
+    border-color: color-mix(in srgb, var(--iam-accent) 28%, var(--fb-border));
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--iam-accent) 10%, transparent) 0%, transparent 62%);
+}
+
+.iam-kpi-accent-green .iam-kpi-icon,
+.iam-kpi-accent-blue .iam-kpi-icon,
+.iam-kpi-accent-amber .iam-kpi-icon,
+.iam-kpi-accent-rose .iam-kpi-icon,
+.iam-kpi-accent-violet .iam-kpi-icon,
+.iam-kpi-accent-slate .iam-kpi-icon {
+    color: var(--iam-accent);
+    background-color: color-mix(in srgb, var(--iam-accent) 12%, transparent);
 }
 
 .iam-stat-grid {
@@ -223,7 +203,7 @@ body[data-theme='dark'] .iam-kpi-footer {
     align-items: center;
     justify-content: center;
     border-radius: 0.5rem;
-    background-color: #f8fafc;
+    background-color: var(--fb-subtle);
     padding: 0.65rem;
     text-align: center;
 }
@@ -232,13 +212,9 @@ body[data-theme='dark'] .iam-kpi-footer {
     min-height: 5.25rem;
 }
 
-body[data-theme='dark'] .iam-stat-card {
-    background-color: #111827;
-}
-
 .iam-stat-card span,
 .iam-coverage-hero span {
-    color: #111827;
+    color: var(--fb-text);
     font-size: 1.35rem;
     font-weight: 800;
     line-height: 1;
@@ -250,16 +226,11 @@ body[data-theme='dark'] .iam-stat-card {
     white-space: nowrap;
 }
 
-body[data-theme='dark'] .iam-stat-card span,
-body[data-theme='dark'] .iam-coverage-hero span {
-    color: #f9fafb;
-}
-
 .iam-stat-card small,
 .iam-coverage-hero small {
     margin-top: 0.35rem;
     overflow: hidden;
-    color: #64748b;
+    color: var(--fb-muted);
     font-size: 0.66rem;
     font-weight: 700;
     text-overflow: ellipsis;
@@ -273,11 +244,7 @@ body[data-theme='dark'] .iam-coverage-hero span {
     align-items: center;
     justify-content: center;
     border-radius: 0.55rem;
-    background-color: #eff6ff;
-}
-
-body[data-theme='dark'] .iam-coverage-hero {
-    background-color: rgb(37 99 235 / 12%);
+    background-color: var(--fb-info-subtle);
 }
 
 .iam-row-list,
@@ -297,35 +264,21 @@ body[data-theme='dark'] .iam-coverage-hero {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--fb-border);
     padding: 0.55rem 0;
-    color: #475569;
+    color: var(--fb-muted);
     font-size: 0.75rem;
-}
-
-body[data-theme='dark'] .iam-row,
-body[data-theme='dark'] .iam-list-row {
-    border-bottom-color: #374151;
-    color: #d1d5db;
 }
 
 .iam-row strong,
 .iam-list-row strong {
-    color: #111827;
+    color: var(--fb-text);
     font-weight: 800;
 }
 
-.iam-row-warning strong {
-    color: #dc2626;
-}
-
+.iam-row-warning strong,
 .iam-risk-row strong {
-    color: #dc2626;
-}
-
-body[data-theme='dark'] .iam-row strong,
-body[data-theme='dark'] .iam-list-row strong {
-    color: #f9fafb;
+    color: var(--fb-critical);
 }
 
 .iam-list-title,
@@ -336,30 +289,24 @@ body[data-theme='dark'] .iam-list-row strong {
 }
 
 .iam-list-title {
-    color: #111827;
+    color: var(--fb-text);
     font-size: 0.76rem;
     font-weight: 800;
 }
 
-body[data-theme='dark'] .iam-list-title {
-    color: #f9fafb;
-}
-
 .iam-list-subtitle {
     margin-top: 0.12rem;
-    color: #64748b;
+    color: var(--fb-muted);
     font-size: 0.68rem;
 }
 
+/* The frame fills what the widget's grid cell leaves; a fixed min-height overflowed short cells and the
+   widget's overflow: hidden cut the chart down to its top tick. */
 .iam-chart-frame {
     position: relative;
-    min-height: 14rem;
+    min-height: 6rem;
     width: 100%;
-    flex: 1 1 auto;
-}
-
-.iam-chart-frame-tall {
-    min-height: 16rem;
+    flex: 1 1 0;
 }
 
 .iam-chart-frame .ui-chart,
@@ -368,10 +315,6 @@ body[data-theme='dark'] .iam-list-title {
     inset: 0;
     width: 100% !important;
     height: 100% !important;
-}
-
-body[data-theme='dark'] .iam-risk-row strong {
-    color: #fca5a5;
 }
 
 .iam-action-grid {
@@ -386,28 +329,17 @@ body[data-theme='dark'] .iam-risk-row strong {
     align-items: center;
     gap: 0.55rem;
     border-radius: 0.5rem;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--fb-border);
     padding: 0.75rem;
-    color: #374151;
+    color: var(--fb-text);
     font-size: 0.78rem;
     font-weight: 800;
 }
 
 .iam-action-link:hover {
-    border-color: #93c5fd;
-    background-color: #eff6ff;
-    color: #1d4ed8;
-}
-
-body[data-theme='dark'] .iam-action-link {
-    border-color: #374151;
-    color: #d1d5db;
-}
-
-body[data-theme='dark'] .iam-action-link:hover {
-    border-color: #2563eb;
-    background-color: rgb(37 99 235 / 12%);
-    color: #bfdbfe;
+    border-color: color-mix(in srgb, var(--fb-accent) 45%, var(--fb-border));
+    background-color: color-mix(in srgb, var(--fb-accent) 10%, transparent);
+    color: var(--fb-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -437,4 +369,618 @@ body[data-theme='dark'] .iam-action-link:hover {
     .iam-action-grid {
         grid-template-columns: repeat(1, minmax(0, 1fr));
     }
+}
+
+/* ── Map-Canvas+: a role's permissions (K2) ─────────────────────────────── */
+
+.iam-role {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    color: var(--fb-text);
+}
+
+.iam-role-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.iam-role-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--fb-border);
+}
+
+.iam-role-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.iam-role-title strong {
+    font-size: 17px;
+}
+
+.iam-role-title span {
+    font-size: 12px;
+    color: var(--fb-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iam-spacer {
+    flex: 1;
+}
+
+.iam-icon-btn {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--fb-border);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.iam-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 250px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+    color: var(--fb-muted);
+}
+
+.iam-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fb-text);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.iam-search:focus-within {
+    border-color: var(--fb-accent);
+}
+
+.iam-seg {
+    display: flex;
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+}
+
+.iam-seg button {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fb-muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.iam-seg button[aria-checked='true'] {
+    background: var(--fb-surface);
+    color: var(--fb-text);
+    font-weight: 600;
+    box-shadow: var(--fb-shadow-sm, 0 1px 2px rgb(15 23 42 / 12%));
+}
+
+.iam-role-note {
+    flex: none;
+    margin: 0;
+    padding: 8px 16px;
+    background: var(--fb-info-subtle);
+    color: var(--fb-info);
+    font-size: 12.5px;
+}
+
+.iam-grid {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.iam-grid-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.iam-grid-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(6, 74px);
+    align-items: center;
+    padding: 0 18px;
+    border-bottom: 1px solid color-mix(in srgb, var(--fb-border) 60%, transparent);
+}
+
+.iam-grid-row.is-head {
+    flex: none;
+    height: 38px;
+    background: var(--fb-subtle);
+    border-bottom: 1px solid var(--fb-border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fb-muted);
+}
+
+.iam-grid-row.is-module {
+    display: flex;
+    height: 36px;
+    background: var(--fb-subtle);
+}
+
+.iam-grid-row.is-resource {
+    height: 40px;
+}
+
+.iam-grid-col {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.iam-module-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.iam-module-toggle span {
+    font-size: 12px;
+    color: var(--fb-muted);
+}
+
+.iam-resource {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    padding-left: 18px;
+}
+
+.iam-resource-other {
+    font-size: 11px;
+    color: var(--fb-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iam-cb {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 5px;
+    border: 1.5px solid color-mix(in srgb, var(--fb-muted) 45%, transparent);
+    background: var(--fb-surface);
+    color: var(--fb-surface);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.iam-cb:disabled {
+    cursor: default;
+}
+
+.iam-cb.is-on,
+.iam-cb.is-partial {
+    border: 0;
+    background: var(--fb-text);
+}
+
+.iam-cb.is-partial {
+    background: var(--fb-muted);
+}
+
+.iam-cb.is-inherited {
+    border: 0;
+    background: color-mix(in srgb, var(--fb-muted) 22%, transparent);
+    color: var(--fb-muted);
+}
+
+.iam-cb.is-added {
+    border: 0;
+    background: var(--fb-ok);
+    color: var(--fb-accent-fg);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-ok) 20%, transparent);
+}
+
+.iam-cb.is-removed {
+    border: 2px solid var(--fb-critical);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-critical) 15%, transparent);
+}
+
+.iam-cb:focus-visible {
+    outline: 2px solid var(--fb-accent);
+    outline-offset: 2px;
+}
+
+.iam-grid-empty {
+    margin: 0;
+    padding: 16px 18px;
+    font-size: 12.5px;
+    color: var(--fb-muted);
+}
+
+.iam-changes {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 60px;
+    padding: 0 16px;
+    border-top: 1px solid var(--fb-border);
+    background: var(--fb-warn-subtle);
+    color: var(--fb-warn);
+}
+
+.iam-changes-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px;
+}
+
+.iam-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--fb-border);
+    background: var(--fb-surface);
+    color: var(--fb-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.iam-btn.is-primary {
+    border: 0;
+    background: var(--fb-accent);
+    color: var(--fb-accent-fg);
+    font-weight: 600;
+}
+
+.iam-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.iam-role-side {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+}
+
+.iam-side-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--fb-border);
+}
+
+.iam-side-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+}
+
+.iam-policy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--fb-border);
+    background: var(--fb-surface);
+}
+
+.iam-policy span {
+    font-size: 12px;
+    color: var(--fb-muted);
+}
+
+.iam-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--fb-border);
+    font-size: 12px;
+    color: var(--fb-muted);
+}
+
+.iam-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.iam-legend .iam-cb {
+    cursor: default;
+}
+
+/* Record forms as sheets (<IamFormSheets />): the fields on the sheet's surface, Cancel / accept in its footer. */
+.iam-sheet-form {
+    padding: 16px;
+    color: var(--fb-text);
+}
+
+.iam-sheet-form > .modal-body-container {
+    padding: 0;
+}
+
+.iam-form-sheet-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.iam-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.iam-user-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.iam-user-form-photo {
+    flex: none;
+    width: 128px;
+}
+
+.iam-user-form-avatar {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 8px;
+    border-radius: var(--fb-radius-control);
+    border: 1px solid var(--fb-border);
+    object-fit: cover;
+}
+
+/* A sheet narrower than the form wraps the fields under the photo. */
+.iam-user-form-fields {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.iam-member-list {
+    height: 12rem;
+    overflow-y: auto;
+    border: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius-control);
+    background: var(--fb-surface);
+}
+
+.iam-member-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--fb-border);
+    color: var(--fb-text);
+    font-size: 13px;
+}
+
+.iam-member-remove {
+    flex: none;
+    color: var(--fb-muted);
+}
+
+.iam-member-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.iam-member-remove:hover:not(:disabled) {
+    color: var(--fb-danger);
+}
+
+.iam-member-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 24px;
+    color: var(--fb-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* View permissions: a two-column list of what the user, role or policy grants. */
+.iam-permission-table {
+    overflow: hidden;
+    border: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius-control);
+    background: var(--fb-surface);
+    color: var(--fb-text);
+    font-size: 12px;
+}
+
+.iam-permission-table-head,
+.iam-permission-table-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+}
+
+.iam-permission-table-head {
+    border-bottom: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+    font-weight: 600;
+}
+
+.iam-permission-table-row + .iam-permission-table-row {
+    border-top: 1px solid var(--fb-border);
+}
+
+.iam-permission-table-body {
+    max-height: 12rem;
+    overflow-y: auto;
+}
+
+/* In a sheet the list runs the sheet's height rather than a fixed box. */
+.iam-permission-table.is-in-sheet .iam-permission-table-body {
+    max-height: none;
+}
+
+.iam-permission-table-muted {
+    color: var(--fb-muted);
+}
+
+.iam-permission-table-empty {
+    padding: 16px 12px;
+    color: var(--fb-muted);
+    font-size: 12px;
+}
+
+.iam-permission-table-policies {
+    margin-top: 8px;
+    color: var(--fb-text);
+    font-weight: 500;
+}
+
+.iam-permission-table-policies li + li {
+    margin-top: 4px;
+}
+
+/* Change email / password dialogs. */
+.iam-dialog-copy {
+    color: var(--fb-text);
+}
+
+/* Shared bits of the IAM components, in --fb tokens. */
+.iam-link {
+    color: var(--fb-accent);
+    cursor: pointer;
+}
+
+.iam-link:hover {
+    opacity: 0.7;
+}
+
+.iam-muted-text {
+    color: var(--fb-muted);
+}
+
+.iam-error-text {
+    color: var(--fb-critical);
+}
+
+.iam-picker-head {
+    border-bottom: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+    color: var(--fb-text);
+}
+
+.iam-picker-row {
+    border-bottom: 1px solid var(--fb-border);
+    color: var(--fb-text);
+}
+
+.iam-metrics-head {
+    border: 1px solid var(--fb-border);
+    background: var(--fb-subtle);
+    color: var(--fb-text);
+}
+
+.iam-member-chip {
+    border: 1px solid color-mix(in srgb, var(--fb-accent) 70%, black);
+    background: var(--fb-accent);
+    color: var(--fb-accent-fg);
+}
+
+.iam-member-chip a {
+    color: inherit;
+}
+
+.iam-member-chip:hover {
+    background: color-mix(in srgb, var(--fb-accent) 88%, white);
+}
+
+.iam-policy-chips {
+    border: 1px solid var(--fb-border);
+    background: var(--fb-surface);
+}
+
+.iam-online {
+    color: var(--fb-ok);
+}
+
+.iam-offline {
+    color: var(--fb-warn);
+}
+
+/* Long descriptions end in an ellipsis instead of stretching the table past its window. */
+span.iam-cell-clamp {
+    display: block;
+    max-width: 28rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

@@ -1,7 +1,12 @@
-<EmberWormhole @to="sidebar-menu-items">
-    <Layout::Sidebar::Navigator @items={{this.navigationItems}} @searchPlaceholder="Search IAM..." @searchProvider={{this.searchNavigation}} />
-</EmberWormhole>
+{{! On the canvas the dock flyout lists IAM's pages itself (registered in extension.js); the classic sidebar gets the navigator. }}
+{{#unless this.isCanvas}}
+    <EmberWormhole @to="sidebar-menu-items">
+        <Layout::Sidebar::Navigator @items={{this.navigationItems}} @searchPlaceholder="Search IAM..." @searchProvider={{this.searchNavigation}} />
+    </EmberWormhole>
+{{/unless}}
 
 <Layout::Section::Container>
     {{outlet}}
 </Layout::Section::Container>
+{{! Record forms opened by the actions services, as sheets over the page. }}
+<IamFormSheets />

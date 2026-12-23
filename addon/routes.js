@@ -6,6 +6,9 @@ export default buildRoutes(function () {
         this.route('index', { path: '/' });
     });
     this.route('groups', function () {});
-    this.route('roles', function () {});
+    this.route('roles', function () {
+        // A role in its own window (K2): what it grants, by resource and action.
+        this.route('details', { path: '/:id' });
+    });
     this.route('policies', function () {});
 });

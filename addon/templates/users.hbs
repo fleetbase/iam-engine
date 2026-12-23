@@ -1,15 +1,1 @@
-<Layout::Section::Header @title={{t "iam.common.user"}} @actionsWrapperClass="flex flex-row items-center space-x-1">
-    <Layout::Resource::TabularActions
-        @registry="iam:user:table"
-        @columns={{this.childController.columns}}
-        @actionButtons={{this.childController.actionButtons}}
-        @bulkActions={{this.childController.bulkActions}}
-        @searchQuery={{this.childController.query}}
-        @onSearch={{perform this.childController.search}}
-        @table={{this.childController.table}}
-        @bulkActionIconOnly={{true}}
-        @controller={{this.childController}}
-    />
-</Layout::Section::Header>
-
 {{outlet}}
