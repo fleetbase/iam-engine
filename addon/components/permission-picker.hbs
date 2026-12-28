@@ -1,6 +1,6 @@
 <div class="permissions-picker" ...attributes>
-    <div class="mb-2 flex items-center justify-between">
-        <div class="flex items-center">
+    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <div class="permission-picker-search">
                 <Input
                     @type="text"
@@ -18,7 +18,7 @@
                 {{/if}}
             </div>
             <div>
-                <a href="javascript:;" class="ml-2 text-xs iam-link" {{on "click" this.toggleSelected}}>Toggle Selected</a>
+                <a href="javascript:;" class="text-xs iam-link" {{on "click" this.toggleSelected}}>Toggle Selected</a>
             </div>
         </div>
         <div class="text-xs iam-muted-text">
